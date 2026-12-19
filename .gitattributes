@@ -1,0 +1,4 @@
+# The original runs validate each input byte for byte, including CRLF in CSVs.
+* text=auto eol=lf
+experiments/** -text
+*.png binary

@@ -1,0 +1,64 @@
+{"id": "T01", "task": "color", "view": 0, "left": -0.02698262222111225, "right": -3.667607545852661, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T01", "task": "color", "view": 1, "left": -0.08134531229734421, "right": -2.565720319747925, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T01", "task": "color", "view": 2, "left": -0.06615787744522095, "right": -2.769282817840576, "direct": null}
+{"id": "T01", "task": "color", "view": 3, "left": -0.04671576991677284, "right": -3.10921573638916, "direct": null}
+{"id": "T01", "task": "detail", "view": 0, "left": -0.00886906310915947, "right": -5.102619171142578, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T01", "task": "detail", "view": 1, "left": -0.020797861739993095, "right": -4.0207977294921875, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T01", "task": "detail", "view": 2, "left": -0.022190136834979057, "right": -4.037815093994141, "direct": null}
+{"id": "T01", "task": "detail", "view": 3, "left": -0.03619104251265526, "right": -3.426815986633301, "direct": null}
+{"id": "T02", "task": "color", "view": 0, "left": -0.03341210260987282, "right": -3.439662218093872, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T02", "task": "color", "view": 1, "left": -0.13067275285720825, "right": -2.1150476932525635, "direct": {"ids": [10428], "text": "Right", "stop": "eos"}}
+{"id": "T02", "task": "color", "view": 2, "left": -0.14574787020683289, "right": -2.0051229000091553, "direct": null}
+{"id": "T02", "task": "color", "view": 3, "left": -0.0752197727560997, "right": -2.6377198696136475, "direct": null}
+{"id": "T02", "task": "detail", "view": 0, "left": -0.04780712351202965, "right": -3.079057216644287, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T02", "task": "detail", "view": 1, "left": -0.020848765969276428, "right": -3.9270987510681152, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T02", "task": "detail", "view": 2, "left": -0.04518315941095352, "right": -3.1858081817626953, "direct": null}
+{"id": "T02", "task": "detail", "view": 3, "left": -0.05056215450167656, "right": -3.0505621433258057, "direct": null}
+{"id": "T04", "task": "color", "view": 0, "left": -0.0223085880279541, "right": -3.819183588027954, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T04", "task": "color", "view": 1, "left": -0.22875645756721497, "right": -1.5881314277648926, "direct": {"ids": [10428], "text": "Right", "stop": "eos"}}
+{"id": "T04", "task": "color", "view": 2, "left": -0.03384366258978844, "right": -3.408843755722046, "direct": null}
+{"id": "T04", "task": "color", "view": 3, "left": -0.056944530457258224, "right": -2.9006946086883545, "direct": null}
+{"id": "T04", "task": "detail", "view": 0, "left": -0.003344539552927017, "right": -6.112719535827637, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T04", "task": "detail", "view": 1, "left": -0.019104406237602234, "right": -4.019104480743408, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T04", "task": "detail", "view": 2, "left": -0.016097811982035637, "right": -4.2192230224609375, "direct": null}
+{"id": "T04", "task": "detail", "view": 3, "left": -0.06021647900342941, "right": -2.8570914268493652, "direct": null}
+{"id": "T05", "task": "color", "view": 0, "left": -0.033863138407468796, "right": -3.424488067626953, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T05", "task": "color", "view": 1, "left": -0.13953767716884613, "right": -2.0457875728607178, "direct": {"ids": [10428], "text": "Right", "stop": "eos"}}
+{"id": "T05", "task": "color", "view": 2, "left": -0.08307555317878723, "right": -2.536200523376465, "direct": null}
+{"id": "T05", "task": "color", "view": 3, "left": -0.0694308951497078, "right": -2.7413058280944824, "direct": null}
+{"id": "T05", "task": "detail", "view": 0, "left": -0.015120530501008034, "right": -4.405745506286621, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T05", "task": "detail", "view": 1, "left": -0.018541233614087105, "right": -4.09666633605957, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T05", "task": "detail", "view": 2, "left": -0.042367659509181976, "right": -3.229867696762085, "direct": null}
+{"id": "T05", "task": "detail", "view": 3, "left": -0.053660936653614044, "right": -3.0067858695983887, "direct": null}
+{"id": "T06", "task": "color", "view": 0, "left": -0.008327641524374485, "right": -4.836452484130859, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T06", "task": "color", "view": 1, "left": -0.25585082173347473, "right": -1.4902257919311523, "direct": {"ids": [10428], "text": "Right", "stop": "eos"}}
+{"id": "T06", "task": "color", "view": 2, "left": -0.07122071087360382, "right": -2.680595636367798, "direct": null}
+{"id": "T06", "task": "color", "view": 3, "left": -0.09043808281421661, "right": -2.4654381275177, "direct": null}
+{"id": "T06", "task": "detail", "view": 0, "left": -0.015171959064900875, "right": -4.452672004699707, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T06", "task": "detail", "view": 1, "left": -0.014763978309929371, "right": -4.499138832092285, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T06", "task": "detail", "view": 2, "left": -0.019346119835972786, "right": -4.050596237182617, "direct": null}
+{"id": "T06", "task": "detail", "view": 3, "left": -0.02441447228193283, "right": -3.790039539337158, "direct": null}
+{"id": "T07", "task": "color", "view": 0, "left": -0.007362731732428074, "right": -4.9448628425598145, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T07", "task": "color", "view": 1, "left": -0.13873432576656342, "right": -2.0449843406677246, "direct": {"ids": [10428], "text": "Right", "stop": "eos"}}
+{"id": "T07", "task": "color", "view": 2, "left": -0.02652452327311039, "right": -3.651524543762207, "direct": null}
+{"id": "T07", "task": "color", "view": 3, "left": -0.05546914413571358, "right": -2.930469036102295, "direct": null}
+{"id": "T07", "task": "detail", "view": 0, "left": -0.003613610751926899, "right": -7.972363471984863, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T07", "task": "detail", "view": 1, "left": -0.005862541496753693, "right": -5.552737712860107, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T07", "task": "detail", "view": 2, "left": -0.011183200404047966, "right": -4.667433261871338, "direct": null}
+{"id": "T07", "task": "detail", "view": 3, "left": -0.02062014304101467, "right": -4.098745346069336, "direct": null}
+{"id": "T08", "task": "color", "view": 0, "left": -0.020084815099835396, "right": -3.957584857940674, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T08", "task": "color", "view": 1, "left": -0.23372796177864075, "right": -1.5774779319763184, "direct": {"ids": [10428], "text": "Right", "stop": "eos"}}
+{"id": "T08", "task": "color", "view": 2, "left": -0.06743261963129044, "right": -2.7393076419830322, "direct": null}
+{"id": "T08", "task": "color", "view": 3, "left": -0.09292002022266388, "right": -2.4366700649261475, "direct": null}
+{"id": "T08", "task": "detail", "view": 0, "left": -0.01097605749964714, "right": -4.7141008377075195, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T08", "task": "detail", "view": 1, "left": -0.007250780705362558, "right": -5.116625785827637, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T08", "task": "detail", "view": 2, "left": -0.02243879809975624, "right": -3.9130637645721436, "direct": null}
+{"id": "T08", "task": "detail", "view": 3, "left": -0.03407538682222366, "right": -3.4715754985809326, "direct": null}
+{"id": "T10", "task": "color", "view": 0, "left": -0.004992874339222908, "right": -5.333117961883545, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T10", "task": "color", "view": 1, "left": -0.20154012739658356, "right": -1.7015401124954224, "direct": {"ids": [10428], "text": "Right", "stop": "eos"}}
+{"id": "T10", "task": "color", "view": 2, "left": -0.0576341450214386, "right": -2.885759115219116, "direct": null}
+{"id": "T10", "task": "color", "view": 3, "left": -0.08563917130231857, "right": -2.507514238357544, "direct": null}
+{"id": "T10", "task": "detail", "view": 0, "left": -0.00455805379897356, "right": -6.129558086395264, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T10", "task": "detail", "view": 1, "left": -0.007033824920654297, "right": -5.272658824920654, "direct": {"ids": [19941], "text": "Left", "stop": "eos"}}
+{"id": "T10", "task": "detail", "view": 2, "left": -0.006765435915440321, "right": -5.397390365600586, "direct": null}
+{"id": "T10", "task": "detail", "view": 3, "left": -0.05296563357114792, "right": -2.9904656410217285, "direct": null}

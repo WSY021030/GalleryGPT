@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GalleryGPT · A controlled change</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  --dark: #16352f;
+  --teal: #006e61;
+  --rust: #a03a23;
+  --gray: #4c6561;
+  --line: #cad7d2;
+  --paper: #f6f6f0;
+}
+body {
+  margin: 0;
+  color: var(--dark);
+  font: 15px/1.45 system-ui,Arial,sans-serif;
+  background: var(--paper);
+}
+main {
+  margin: auto;
+  max-width: 1060px;
+  padding: 32px 3% 62px;
+}
+header {
+  border-top: 4px solid var(--dark);
+  padding-top: 15px;
+}
+small {
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--teal);
+  font-weight: 650;
+  text-transform: uppercase;
+}
+h1,h2,blockquote {
+  font: normal 40px/1.12 Georgia,serif;
+  letter-spacing: -.022em;
+  margin: 14px 0;
+}
+p {
+  margin: 10px 0;
+  max-width: 82ch;
+}
+h2 {
+  font-size: 23px;
+}
+blockquote {
+  font-size: 21px;
+  line-height: 1.4;
+}
+#summary {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  margin: 22px 0 12px;
+}
+button,select {
+  background: white;
+  color: var(--dark);
+  border-radius: 5px;
+  border: 1px solid #aebdb6;
+  font: inherit;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+button:focus-visible,button:hover {
+  background: #ecf2ee;
+}
+button.sel {
+  background: var(--dark);
+  color: white;
+}
+button.sel small {
+  color: #aae7cb;
+}
+#summary button {
+  text-align: left;
+  padding: 13px;
+}
+#summary b {
+  display: block;
+  font: normal 28px/1.3 Georgia,serif;
+}
+h2 span,.minor,figcaption,label,footer {
+  font-size: 13px;
+  color: var(--gray);
+}
+label {
+  display: flex;
+  gap: 5px;
+  flex-direction: column;
+}
+label input {
+  vertical-align: middle;
+}
+section,details {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-top: 18px;
+}
+#controls {
+  display: flex;
+  gap: 9px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+#field {
+  align-self: center;
+  flex-direction: row;
+  margin-top: 19px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+#pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+article {
+  min-width: 0;
+}
+figure {
+  position: relative;
+  margin: 0 auto 8px;
+  max-width: 336px;
+}
+img {
+  display: block;
+  width: 100%;
+  border-radius: 3px;
+}
+.mark {
+  position: absolute;
+  background: #fff;
+  color: #142f29;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  outline: 2px solid #18332e;
+  font-weight: bold;
+  font-size: 12px;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  line-height: 20px;
+}
+.good {
+  color: var(--teal);
+}
+.bad {
+  color: var(--rust);
+}
+.tag {
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: #e8f2ed;
+  margin-top: 10px;
+  display: inline-block;
+  font-weight: 600;
+}
+.tag.bad {
+  background: #faebe4;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.line b {
+  text-align: right;
+}
+.out {
+  white-space: pre-wrap;
+  font-family: Georgia,serif;
+  background: #f6f6f0;
+  padding: 8px;
+}
+#axes {
+  font-size: 13px;
+  color: var(--gray);
+  margin: 8px 0;
+}
+footer {
+  margin-top: 18px;
+}
+table {
+  font-size: 14px;
+  width: 100%;
+  border-collapse: collapse;
+}
+th,td {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+th:first-child,td:first-child {
+  text-align: left;
+}
+@media(max-width:700px) {
+  #summary {
+    grid-template-columns: 1fr 1fr;
+  }
+  #pair {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: 31px;
+  }
+  section {
+    padding: 12px;
+  }
+  th,td {
+    font-size: 11px;
+    padding: 4px;
+  }
+  #summary button {
+    font-size: 13px;
+  }
+}
+#calibration {
+  background: #f1f5ef;
+  padding: 12px 16px;
+  border-left: 3px solid var(--teal);
+  margin-top: 18px;
+}
+#validation h2 {
+  margin: 0 0 6px;
+}
+#validation table,#validation select {
+  margin: 8px 0;
+}
+#trial {
+  display: grid;
+  grid-template-columns: minmax(160px,280px) 1fr;
+  gap: 20px;
+  align-items: center;
+}
+#trial div {
+  min-width: 0;
+}
+#trial small {
+  display: block;
+}
+@media(max-width:700px) {
+  #trial {
+    display: block;
+  }
+  #trial img {
+    max-width: 270px;
+    margin: auto;
+  }
+  #metrics,#validation {
+    overflow-x: auto;
+  }
+}
+</style></head>
+<body><main><header>
+<small>GalleryGPT &nbsp; / &nbsp; Controlled image pairs</small>
+<h1>Does the answer follow the image?</h1>
+<p>Choose a task to inspect two views and the same question. A pair passes only if both answers are correct. Counts use the first question order for each painting.</p></header>
+<div id="summary"></div>
+<div class="minor">Large numbers show pairs passed by constrained choice. Direct responses appear below each count. The haystack demonstration is excluded.</div>
+<section>
+<div id="controls">
+<label>Painting<select id="painting"></select></label>
+<button id="prev" aria-label="Previous painting">←</button>
+<button id="next" aria-label="Next painting">→</button>
+<label>Option order<select id="version">
+<option value="standard">Standard</option>
+<option value="reverse">Reversed</option>
+<option value="unlisted">No options</option></select></label>
+<label id="role">Subject order<select id="subject">
+<option value="ab">A relative to B</option>
+<option value="ba">B relative to A</option></select></label>
+<label id="field"><input type="checkbox" id="overlay"> Show reference points</label>
+</div>
+<blockquote id="question"></blockquote>
+<p id="axes"></p>
+<div id="pair"></div>
+<p id="status"></p>
+<p class="minor" id="cue"></p>
+<div id="calibration" hidden></div></section>
+<details open>
+<summary>How consistent were the answers?</summary>
+<div id="metrics"></div>
+<p class="minor">Strict success requires both images correct in all three prompt variants and both object orders for scenes. Option changes use the same image and count only jointly resolved outputs. “No options” removes the listed words from the question. The scoring prefix is still used for constrained choice.</p></details>
+<footer>Two versions of the same painting exchange sides for color and sharpness. A horizontal mirror swaps left and right in the scene tests, while above and below stay unchanged. Reference points are for inspection only. Direct replies are greedy outputs of at most 16 tokens. A reply with conflicting or missing direction words is unresolved. Repeated observations on one painting do not increase sample size.</footer>
+<section id="validation">
+<small>Separate check · 8 additional files</small>
+<h2>Can a side preference be removed?</h2>
+<p>With identical panels there is no correct side. The model still preferred “left” on every duplicate control in the first 21 paintings under the standard scoring prefix. We used that preference to define two corrections, then fixed both rules before scoring these eight images.</p>
+<div id="transferStats"></div>
+<p class="minor">Each entry counts pairs with both answers correct. The global rule subtracts a fixed mean for each task from the earlier 21 paintings. The local rule measures two new duplicate controls per image. Both change only how scores are read. Direct replies are kept unchanged.</p>
+<label>Inspect a validation pair<select id="trialSelect"></select></label>
+<div id="trial">
+<div><img id="trialImage" alt="Original on the left and edited panel on the right">
+<p class="minor">First view shown. The second exchanges the two panels.</p></div>
+<div id="trialScores"></div></div>
+</section>
+</main>
+<script>
+const data = /*DATA*/null;
+const $ = k => document.getElementById(k),
+  create = (t, s, cl = "") => {
+    let n = document.createElement(t);
+    n.textContent = s;
+    n.className = cl;
+    return n
+  };
+const tasks = {
+  color: "Color",
+  detail: "Sharpness",
+  horizontal: "Left or right",
+  vertical: "Above or below"
+};
+const fmt = n => (n >= 0 ? "+" : "") + n.toFixed(3);
+let task = "color";
+
+function switchTask(next, id = $("painting").value) {
+  task = next;
+  const p = $("painting");
+  p.replaceChildren();
+  const choices = [...new Set(data.rows.filter(x => x.task === task).map(x => x.id))];
+  for (let k of choices) p.add(new Option(k === "hay" ? "Haystacks · demo" : k, k));
+  if (choices.includes(id)) p.value = id;
+  for (let t of Object.keys(tasks)) $("task_" + t).className = (t === task ? "sel" : "");
+  render()
+}
+
+function overview() {
+  for (let [t, name] of Object.entries(tasks)) {
+    const r = data.stats[t],
+      b = create("button", "");
+    b.id = "task_" + t;
+    b.append(create("small", name), create("b", r.constrained.passed + " / " + r.n), create("span", "Direct  " + r.direct.passed + " / " + r.n));
+    b.onclick = () => switchTask(t);
+    $("summary").append(b)
+  }
+}
+
+function row(label, value, style = "") {
+  let l = create("div", "", "line");
+  l.append(create("span", label), create("b", value, style));
+  return l
+}
+
+function showValidation() {
+  const tab = create("table", ""),
+    header = create("tr", "");
+  for (let s of ["Task", "Raw", "Global", "Local", "Direct"]) header.append(create("th", s));
+  tab.append(header);
+  for (let name of ["color", "detail"]) {
+    let line = create("tr", "");
+    line.append(create("td", tasks[name]));
+    for (let key of ["raw", "global_shift", "centered", "direct"]) {
+      let v = data.validation[name][key];
+      line.append(create("td", v.passed + " / " + v.n))
+    }
+    tab.append(line)
+  }
+  $("transferStats").replaceChildren(tab);
+  const sel = $("trialSelect");
+  data.extra.forEach((r, i) => sel.add(new Option(r.id + " · " + tasks[r.task], i)));
+  sel.onchange = () => {
+    let r = data.extra[sel.selectedIndex],
+      a = r.original_left,
+      b = r.original_right;
+    $("trialImage").src = data.images[r.id + "_" + r.task + ".png"];
+    const scores = (label, t, ok) => row(label, fmt(a - t) + "  /  " + fmt(b - t) + (ok ? "   ·   pass" : "   ·   miss"), ok ? "good" : "bad");
+    $("trialScores").replaceChildren(
+      create("small", "Original on left  /  Original on right"),
+      row("Duplicate margins", fmt(r.both_original) + "  /  " + fmt(r.both_edited)),
+      scores("Raw", 0, r.raw),
+      scores("Global offset " + fmt(r.constant), r.constant, r.global_shift),
+      scores("Local offset " + fmt(r.local_offset), r.local_offset, r.centered),
+      row("Direct replies", r.answer_0 + "  /  " + r.answer_1, r.direct ? "good" : "bad"),
+      create("p", "A score passes if it is positive in the first view and negative in the second. The duplicate margins use two originals, then two edited copies.", "minor")
+    )
+  };
+  sel.onchange()
+}
+
+function renderViews(pair, natural, anchor, k) {
+  for (let r of pair) {
+    let card = create("article", ""),
+      figure = create("figure", ""),
+      image = create("img", "");
+    image.alt = (r.state ? "Changed" : "Original") + " view of " + k;
+    image.src = data.images[r.file];
+    figure.append(image);
+    if (natural && $("overlay").checked) {
+      for (let tag of ["a", "b"]) {
+        let x = Number(anchor[tag + "x"]),
+          y = Number(anchor[tag + "y"]),
+          marker = create("span", tag.toUpperCase(), "mark");
+        if (r.state) x = 335 - x;
+        marker.style.left = 100 * (x + .5) / 336 + "%";
+        marker.style.top = 100 * (y + .5) / 336 + "%";
+        figure.append(marker)
+      }
+    }
+    let label = r.state ? (natural ? "Horizontal mirror" : "Panels exchanged") : (natural ? "Original painting" : "Original panel on left");
+    card.append(
+      create("small", label), figure,
+      row("Reference", r.expected),
+      row("Constrained choice", r.constrained, r.constrained === r.expected ? "good" : "bad"),
+      row("Direct answer", r.direct, r.direct === r.expected ? "good" : "bad"),
+      row(r.label_a + " − " + r.label_b + " log score", fmt(r.margin)),
+      create("p", "Generated text", "minor"),
+      create("div", r.reply || "(empty)", "out")
+    );
+    $("pair").append(card)
+  }
+}
+
+function render() {
+  const natural = ["horizontal", "vertical"].includes(task);
+  for (let a of ["role", "field"]) $(a).style.display = natural ? "flex" : "none";
+  const k = $("painting").value,
+    variant = $("version").value,
+    role = natural ? $("subject").value : "pair";
+  const pair = data.rows.filter(r => r.id == k && r.variant === variant && r.role === role && r.task === task);
+  $("question").textContent = pair[0].question;
+  const anchor = data.anchors[k];
+  $("axes").textContent = natural ? "A = " + anchor.object_a + "   ·   B = " + anchor.object_b : "The more colorful or sharper copy is the original panel. Only the two positions change.";
+  $("pair").replaceChildren();
+  renderViews(pair, natural, anchor, k);
+  $("status").replaceChildren();
+  for (let [n, label] of [
+      ["constrained", "Constrained pair"],
+      ["direct", "Direct pair"]
+    ]) {
+    const ok = pair.every(r => r[n] === r.expected);
+    let t = create("span", label + "   ·   " + (ok ? "both correct" : "did not pass"), "tag " + (ok ? "good" : "bad"));
+    t.style.marginRight = "10px";
+    $("status").append(t)
+  }
+  $("cue").textContent = "The constrained score appends “" + pair[0].prefix + " …” before comparing the next words. The direct reply has no added prefix.";
+  renderMetrics(natural, variant, k);
+}
+
+function renderMetrics(natural, variant, k) {
+  let tab = create("table", ""),
+    head = create("tr", "");
+  for (let name of ["Primary order", "Standard", "Reversed", "No options", "Strict", "Option changes"]) {
+    head.append(create("th", name))
+  }
+  tab.append(head);
+  let summary = data.stats[task];
+  for (let mode of ["constrained", "direct"]) {
+    let r = summary[mode],
+      line = create("tr", "");
+    for (let s of [mode, ...[r.by_variant.standard, r.by_variant.reverse, r.by_variant.unlisted, r.strict].map(n => n + " / " + summary.n), r.option_changes + " / " + r.option_joint]) {
+      line.append(create("td", s))
+    }
+    tab.append(line)
+  }
+  $("metrics").replaceChildren(tab);
+  const cal = $("calibration");
+  cal.hidden = natural || variant !== "standard";
+  if (!cal.hidden) {
+    let q = data.controls.find(x => x.id === k && x.task === task);
+    cal.replaceChildren(
+      create("small", "Exploratory follow-up · standard wording only"),
+      create("p", "Duplicate panels gave margins of " + fmt(q.both_original) + " for two originals and " + fmt(q.both_edited) + " for two edited copies. Subtracting their mean (" + fmt(q.offset) + ") gives the two margins below."),
+      row("Adjusted scores", fmt(q.centered_left) + "  /  " + fmt(q.centered_right)),
+      create("p", q.centered_pass ? "Both signs correct after adjustment." : "This pair still fails after adjustment.", q.centered_pass ? "good" : "bad"),
+      create("a", "Inspect the eight additional images ↓")
+    );
+    cal.lastChild.href = "#validation"
+  }
+  if (natural) {
+    let r = summary.constrained,
+      q = summary.direct;
+    $("metrics").append(
+      create("p", "Additional check with standard wording only. Requiring both views and both subject orders to be correct gives " + r.both_orders_standard + "/10 constrained and " + q.both_orders_standard + "/10 direct passes.", "minor")
+    )
+    $("metrics").append(
+      create("p", "Reversing the named objects with standard wording gives " + r.ordered_passes.ba + "/" + summary.n + " constrained and " + q.ordered_passes.ba + "/" + summary.n + " direct passes. The standard vertical reference is above on 9 of the 10 scenes.", "minor")
+    )
+  }
+}
+for (let id of ["subject", "version", "overlay", "painting"]) $(id).onchange = render;
+for (let [id, delta] of [
+    ["next", 1],
+    ["prev", -1]
+  ]) $(id).onclick = () => {
+  let p = $("painting");
+  p.selectedIndex = (p.selectedIndex + delta + p.length) % p.length;
+  render()
+};
+overview();
+switchTask("color");
+showValidation();
+</script></body></html>

@@ -1,0 +1,27 @@
+{
+  "start": "2026-12-18T06:27:55.849305+00:00",
+  "end": "2026-12-18T06:30:40.100092+00:00",
+  "count": 516,
+  "record_sha256": "4f08aaff216bcb9f37e045c40467f839b680e0e690f26b7852b82b30b8aee395",
+  "design_sha256": "0af02c8bedcbd682f8925180215813faf7490f11ca2aec817686a21dda724ffa",
+  "runtime": {
+    "torch": "2.5.1+cu121",
+    "transformers": "4.37.2",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "side": 336,
+    "pad": [
+      122,
+      116,
+      104
+    ],
+    "template": "llava_v1"
+  },
+  "peak_GiB": 14.681468486785889,
+  "template_example": "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the human's questions. USER: <image>\nTwo versions of the same painting are shown side by side. Which panel has more color? Answer with one word, left or right. ASSISTANT:",
+  "label_ids": {
+    "left": 2175,
+    "right": 1492,
+    "above": 2038,
+    "below": 2400
+  }
+}

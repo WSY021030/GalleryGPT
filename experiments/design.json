@@ -1,0 +1,9 @@
+{
+  "base_protocol.json": "db2f5a97fd172c326d5ae54eb8aeabdf7d7b28cc151151e51fcd26c86d43f5a1",
+  "protocol.md": "88de42a1b0b15d23e3299fcaf6e21ef730ab4558ca2cfdc4e69bc7431522e7b4",
+  "model.py": "2174a3d78d38e03b02b69d493d2e60fc98a70f123141e4c246544c3499fb0325",
+  "infer.py": "aaf1e706dab5217d8d9bf2e5a9370cf7408693ea4c5f81713c77dc49ee8c5bca",
+  "prepare_images.py": "0d087531bfa897fa27959ba8d64784b7ba6f6ba7ef8661535479de7416b22ca4",
+  "images/inventory.csv": "aabd6f2035af4db1b6a402e73822c8e577dbd1b62ff259b4f6c31ee3b95d5f9a",
+  "images/images.json": "f61c10a783f22284afa8a638a7fd03c025a84e4cce9034941597815c93561e05"
+}

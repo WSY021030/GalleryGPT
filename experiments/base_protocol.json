@@ -1,0 +1,34 @@
+{
+  "questions": {
+    "color": "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the human's questions. USER: <image>\nDescribe one specific hue or color contrast visible in this painting. Answer in one short English sentence. Do not name the artist or title. ASSISTANT:",
+    "texture": "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the human's questions. USER: <image>\nWhat do the individual brushstrokes look like in this painting? Describe their length, width, or direction in one visible area. Answer in one short English sentence. Do not name the artist or title. ASSISTANT:",
+    "layout": "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the human's questions. USER: <image>\nIn under twelve words, where is one object relative to another? Name both objects and use just one spatial relation such as above, below, beside, or behind. Answer in one short English sentence. Do not name the artist or title. ASSISTANT:",
+    "mood": "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the human's questions. USER: <image>\nGive one interpretation of the mood conveyed by this painting. Answer in one short English sentence. Do not name the artist or title. ASSISTANT:"
+  },
+  "blur_radius": 3,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "max_tokens": 48,
+  "tokenizer_sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+  "base_revision": "e06713e30602b6e448f2569c1a0d19ca48326881",
+  "side": 336,
+  "pad": [
+    122,
+    116,
+    104
+  ],
+  "template": "llava_v1",
+  "do_sample": false,
+  "num_beams": 1,
+  "gallery_revision": "4797e30ca73d53d33b349e8a143186ae9eb8722e",
+  "vision_revision": "7c7cca174ca36fe4fa29fafa6431f365fc31dac1",
+  "adapter_sha256": {
+    "adapter_config.json": "1c653458a2866332d962891dbeb41a65dd966a96d882723d2b8ae14cd5f70dcd",
+    "adapter_model.safetensors": "ede7870ab412426fe6d639aa48bcc4d25ca53c6a246926710d29de7d6f476ab4",
+    "config.json": "46aac1a2cd416994e2006d96497c91430c47b0b12c5673eab6e4bf20bd9dde2d",
+    "non_lora_trainables.bin": "beb0d27e8e4ff0593ff701322380b43b6c041171649190cc3b48b2b957bead26"
+  }
+}

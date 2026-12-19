@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GalleryGPT · Visual evidence explorer</title>
+<style>
+:root {
+  --ink: #18332e;
+  --quiet: #49625c;
+  --line: #cbd7d1;
+  --green: #007368;
+  --rust: #9b4228;
+  --paper: #f7f6f0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  font: 15px/1.5 system-ui,Arial,sans-serif;
+  color: var(--ink);
+}
+main {
+  max-width: 1170px;
+  margin: auto;
+  padding: 30px 4% 60px;
+}
+header {
+  border-top: 4px solid var(--ink);
+  padding-top: 16px;
+}
+small,.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .105em;
+  color: var(--green);
+  font-weight: 650;
+}
+h1,h2,blockquote {
+  font: normal 42px/1.1 Georgia,serif;
+  letter-spacing: -.02em;
+  margin: 14px 0;
+}
+h2 {
+  font-size: 26px;
+}
+p {
+  margin: 9px 0;
+  max-width: 82ch;
+}
+.muted,figcaption {
+  font-size: 13px;
+  color: var(--quiet);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+  margin: 23px 0;
+}
+.stats div {
+  border-left: 2px solid var(--green);
+  padding-left: 15px;
+}
+.stats strong {
+  display: block;
+  font: normal 30px Georgia,serif;
+}
+.panel,details {
+  border: 1px solid var(--line);
+  padding: 18px;
+  background: #fff;
+  border-radius: 6px;
+  margin: 14px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+select,button {
+  font: inherit;
+  padding: 7px 11px;
+  color: var(--ink);
+  border: 1px solid #8ca9a1;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover,button:focus-visible {
+  background: #e6f1eb;
+}
+.on {
+  background: var(--ink)!important;
+  color: white;
+}
+.toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 16px 0;
+}
+label {
+  font-size: 13px;
+  color: var(--quiet);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+select {
+  font-size: 15px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+figure {
+  margin: 0;
+}
+img {
+  width: 100%;
+  display: block;
+  cursor: zoom-in;
+  border-radius: 3px;
+}
+dialog {
+  width: min(88vw,700px);
+  padding: 8px;
+  border: none;
+}
+dialog img {
+  cursor: zoom-out;
+}
+dialog::backdrop {
+  background: #102c27df;
+}
+blockquote {
+  font-size: 23px;
+  line-height: 1.52;
+  margin: 10px 0;
+}
+mark {
+  background: #f8db8d;
+}
+blockquote span:hover,blockquote mark:hover {
+  box-shadow: 0 2px var(--ink);
+}
+#token {
+  min-height: 34px;
+  background: #f2f6f4;
+  padding: 7px;
+  font-size: 13px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+th,td {
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-size: 14px;
+}
+th:first-child,td:first-child {
+  text-align: left;
+}
+tr.active {
+  background: #edf4ee;
+}
+.pos {
+  color: var(--green);
+}
+.neg {
+  color: var(--rust);
+}
+#plot button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 70px 1fr 76px;
+  align-items: center;
+  padding: 4px 8px;
+  border: 0;
+  text-align: right;
+  gap: 12px;
+}
+.track {
+  position: relative;
+  background: linear-gradient(90deg,transparent 49.9%,#92a7a2 49.9%,#92a7a2 50.1%,transparent 50.1%);
+  height: 16px;
+}
+.track i {
+  height: 9px;
+  position: absolute;
+  top: 4px;
+  border-radius: 2px;
+}
+.tag {
+  font-size: 12px;
+  background: #efede6;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+@media(max-width:850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  h1 {
+    font-size: 33px;
+  }
+  .panel {
+    padding: 12px;
+  }
+}
+@media(max-width:460px) {
+  th,td {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .stats strong {
+    font-size: 24px;
+  }
+  button,select {
+    font-size: 13px;
+  }
+}
+</style>
+<main><header>
+<div class="eyebrow">GalleryGPT &nbsp; / &nbsp; Artwork analysis &nbsp; / &nbsp; Offline study</div>
+<h1>Which words depend on the image?</h1>
+<p>Follow one artwork from its original description to the changes in individual words. Each comparison holds the preceding text fixed.</p></header>
+<div class="stats" id="stats"></div>
+<p id="finding"></p>
+<details>
+<summary>Painting-level differences for the new sample</summary>
+<p class="muted">Each bar is the matched gap minus the mean control gap, averaged over three claims. Select a bar to inspect that painting. Incomplete paintings remain accessible in the selector.</p>
+<div id="plot"></div></details>
+<div class="panel" id="explorer">
+<div class="toolbar">
+<label>Sample<select id="split">
+<option value="extension">New sample</option>
+<option value="development">Development</option>
+<option value="alternative">1596 alternative</option></select></label>
+<label>Painting<select id="id"></select></label>
+<button id="prev" aria-label="Previous painting">←</button>
+<button id="next" aria-label="Next painting">→</button>
+<div id="tasks" class="toolbar" style="margin:0"></div></div>
+<div class="layout">
+<div>
+<div class="pair">
+<figure><img id="original" alt="Original model input"><figcaption>Original</figcaption></figure><figure><img id="changed" alt="Edited model input"><figcaption id="caption"></figcaption></figure></div>
+<div id="edits" class="toolbar"></div>
+<p class="muted">Select an image to enlarge it. The three shuffles are averaged in the comparison table.</p>
+<div id="comparison"></div></div>
+<div>
+<small id="tasktitle"></small><blockquote id="answer"></blockquote>
+<div id="token"></div>
+<h2 id="claim"></h2><span class="tag" id="support"></span>
+<p id="note"></p>
+<p class="muted" id="rule"></p></div></div></div>
+<details open>
+<summary>How to read the measurements</summary>
+<p>Each value is the log probability in the original minus the value after the edit, in nats per token. A positive value means the word became less likely. A negative value means it became more likely.</p>
+<p>The highlighted words express one visual claim. The gap is their mean change minus the change in the remaining tokens. The matched intervention is grayscale for color, blur for brushwork and shuffle for spatial layout. The other two edits are controls. Mood is descriptive only.</p>
+<p>The summary above covers complete paintings from the new sample. Development examples and the second 1596 file are separate. Support notes are provisional assistant assessments and do not determine numerical inclusion. Likelihood changes alone cannot establish visual correctness.</p></details>
+<dialog id="zoom" aria-label="Enlarged input"><img id="large" alt="Enlarged model input"></dialog></main>
+
+<script>
+const data = /*DATA*/null;
+const $ = id => document.getElementById(id),
+  s = data.summary.extension,
+  fmt = x => (x >= 0 ? "+" : "") + x.toFixed(Math.abs(x) < .001 ? 5 : 3);
+const value = x => '<span class="' + (x >= 0 ? 'pos' : 'neg') + '">' + fmt(x) + '</span>';
+const el = (tag, txt) => {
+  let n = document.createElement(tag);
+  n.textContent = txt;
+  return n
+};
+const button = (txt, fn, on) => {
+  let b = el("button", txt);
+  b.onclick = fn;
+  if (on) b.className = "on";
+  return b
+};
+const tasks = {
+  color: "Color",
+  texture: "Brushwork",
+  layout: "Layout",
+  mood: "Mood"
+};
+const edits = {
+  gray: "Grayscale",
+  blur: "Blur",
+  shuffle_17: "Shuffle 17",
+  shuffle_29: "Shuffle 29",
+  shuffle_43: "Shuffle 43"
+};
+const matches = {
+  color: "gray",
+  texture: "blur",
+  layout: "shuffle_17",
+  mood: "gray"
+};
+let task = "color",
+  edit = "gray";
+
+function overview() {
+  const a = s.pooled_descriptive,
+    g = s.paired.gap_C;
+  for (let [num, label] of [
+      [s.complete.length + " / " + s.candidate_ids.length, "complete new paintings"],
+      [fmt(s.paired.sentence_C.mean), "sentence contrast"],
+      [fmt(g.mean), "attribute gap contrast"],
+      [a.opposite + " / " + a.n, "opposite signs"]
+    ]) {
+    let div = el("div", "");
+    div.append(el("strong", num), el("span", label));
+    $("stats").append(div)
+  }
+  $("finding").textContent = "The painting-level gap was positive for " + g.positive + " of " + g.n + " paintings. The central 95% of resampled means ranged from " + fmt(g.bootstrap_95[0]) + " to " + fmt(g.bootstrap_95[1]) + ". Broader wording gave a mean of " + fmt(s.paired.expanded_C.mean) + ".";
+  const rows = data.plots.filter(x => x.split == "extension" && x.usable == 3).sort((a, b) => a.gap_C - b.gap_C);
+  let scale = 49 / Math.max(.001, ...rows.map(x => Math.abs(x.gap_C)));
+  for (let row of rows) {
+    let b = button("", () => {
+      $("split").value = "extension";
+      choose(row.id);
+      $("explorer").scrollIntoView()
+    });
+    let track = el("div", "");
+    track.className = "track";
+    let bar = el("i", "");
+    let v = row.gap_C;
+    Object.assign(bar.style, {
+      left: (v < 0 ? 50 + v * scale : 50) + "%",
+      width: Math.abs(v) * scale + "%",
+      background: v >= 0 ? "#007368" : "#aa5030"
+    });
+    track.append(bar);
+    b.append(el("span", row.id), track, el("span", fmt(v)));
+    $("plot").append(b)
+  }
+}
+
+function choose(id) {
+  let select = $("id");
+  select.replaceChildren();
+  for (let r of data.plots.filter(x => x.split == $("split").value)) select.add(new Option(r.id + (r.usable < 3 ? " *" : ""), r.id));
+  if (id) select.value = id;
+  render()
+}
+
+function render() {
+  const k = $("id").value,
+    row = data.items.find(x => x.id == k && x.task == task);
+  $("tasks").replaceChildren(...Object.keys(tasks).map(t => button(tasks[t], () => {
+    task = t;
+    edit = matches[t];
+    render()
+  }, task == t)));
+  $("edits").replaceChildren(...Object.keys(edits).map(e => button(edits[e], () => {
+    edit = e;
+    render()
+  }, e == edit)));
+  $("original").src = data.images[k].original;
+  $("changed").src = data.images[k][edit];
+  $("caption").textContent = edits[edit];
+  $("tasktitle").textContent = k + " / " + tasks[task] + " / original answer";
+  $("token").textContent = "Hover or tap a token to see its change for " + edits[edit] + ".";
+  $("answer").replaceChildren(...row.tokens.map((v, i) => {
+    let n = el(v.chosen ? "mark" : "span", v.text);
+    n.onmouseenter = n.onclick = () => {
+      $("token").textContent = "Token " + (i + 1) + "  ·  " + v.text + "   /   " + edits[edit] + "   " + fmt(v.d[edit])
+    };
+    return n
+  }));
+  $("claim").textContent = row.claim || (task == "mood" ? "Descriptive comparison" : "No eligible span");
+  $("support").textContent = row.support ? "Provisional  ·  " + row.support : "Outside the paired attribute analysis";
+  $("note").textContent = row.evidence || row.reason || "Mood has no preassigned intervention.";
+  $("rule").textContent = row.claim ? "Matched gap minus control gap   " + fmt(row.gap_C) + ".   Expanded selection   " + row.expanded.split("|").join(", ") + "   (" + fmt(row.expanded_C) + ")." : "A star beside the painting ID indicates an incomplete triplet.";
+  let html = "<table><tr><th>Edit</th><th>Sentence</th><th>Words</th><th>Rest</th><th>Gap</th></tr>";
+  const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  for (let e of ["gray", "blur", "shuffle"]) {
+    let a = row.tokens.filter(v => v.chosen).map(v => v.d[e]),
+      b = row.tokens.filter(v => !v.chosen).map(v => v.d[e]);
+    html += '<tr class="' + (e == row.match ? "active" : "") + '"><td>' + e + "</td><td>" + value(row[e]) + "</td>" + (a.length ? [avg(a), avg(b), avg(a) - avg(b)].map(x => "<td>" + value(x) + "</td>").join("") : '<td colspan="3">—</td>') + "</tr>"
+  }
+  $("comparison").innerHTML = html + "</table>";
+}
+$("split").onchange = () => choose();
+$("id").onchange = render;
+for (let [id, i] of [
+    ["prev", -1],
+    ["next", 1]
+  ]) $(id).onclick = () => {
+  let z = $("id");
+  z.selectedIndex = (z.selectedIndex + z.length + i) % z.length;
+  render()
+};
+for (let id of ["original", "changed"]) $(id).onclick = () => {
+  $("large").src = $(id).src;
+  $("zoom").showModal()
+};
+$("zoom").onclick = () => $("zoom").close();
+overview();
+choose();
+</script></html>
